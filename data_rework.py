@@ -7,7 +7,7 @@ start = time.perf_counter()
 NOW_DATE = datetime.datetime.today()
 ALLOW_PRIVATE_SERVER = False
 ALLOW_DEPRECATED_ON_PB = False
-PRINT_HISTORY_PROGRESS_TO_TERMINAL = True
+PRINT_HISTORY_PROGRESS_TO_TERMINAL = False
 MINIMUN_WR_REQUIREMENT = 10
 
 def txt_to_dt(txt):
@@ -433,10 +433,8 @@ def get_world_record_count_overtime(reworked):
   history_holder = {}
   current_history = {}
   previous_history = {}
-  history_changelog = ""
   list_of_approved = set()
 
-  category_holder = {}
   for cat_id in extras["category"]:
     category_holder[f"{cat_id}"] = {
       "name" : extras["category"][f"{cat_id}"]["name"],
@@ -465,10 +463,7 @@ def get_world_record_count_overtime(reworked):
     current_date = txt_to_dt(current_run["date"]["verified-date"])
     if current_date < current_deprecated_date:
       active_run_list.append(current_run)
-      if current_run["category"]["associate"] == 0:
-        category_id = current_run["category"]["id"]
-      else:
-        category_id = current_run["category"]["associate-id"]
+      category_id = current_run["category"]["id"]
       category_holder[f"{category_id}"]["runs"].append(current_run)
 
       category_runs = sorted(category_holder[f"{category_id}"]["runs"], key=lambda r: r["times"]["time"])
@@ -527,10 +522,7 @@ def get_world_record_count_overtime(reworked):
           filler_runs.append(active_run)
 
         if update_category:
-          if active_run["category"]["associate"] == 0:
-            category_id = active_run["category"]["id"]
-          else:
-            category_id = active_run["category"]["associate-id"]
+          category_id = active_run["category"]["id"]
           category_holder[f"{category_id}"]["runs"].remove(active_run)              
           #Checking for wr holder
           category_runs = sorted(category_holder[f"{category_id}"]["runs"], key=lambda r: r["times"]["time"])
@@ -578,9 +570,6 @@ def get_world_record_count_overtime(reworked):
     if previous_history != current_history:
       history_holder[f"{current_date}"] = deepcopy(current_history)
       previous_history = deepcopy(current_history)
-
-  with open("z-historychangelog.txt", "w") as f:
-    f.write(history_changelog)
 
   return history_holder, list(list_of_approved)
  
