@@ -9,6 +9,7 @@ start = time.perf_counter()
 BATCH_SIZE = 20    # how many URLs to fetch concurrently per round
 RETRY_DELAY = 1    # fixed seconds to wait between retries
 PRINT_CHANGELOG_TO_TERMINAL = True #print changelog to terminal
+ADD_EMPTY_CHANGES_TO_CHANGELOG = False
 
 async def fetch_one(session: aiohttp.ClientSession, url: str):
     """Fetch a single url, retrying forever until it succeeds. Returns data only."""
@@ -165,12 +166,15 @@ def main():
             print(changelog)
             print(f"total changes : {change_count}")
         changelog += f"({change_count} changes)\n"
+        with open("changelog.txt", "a", encoding="utf-8") as file:
+            file.write(changelog)
     else:
         if PRINT_CHANGELOG_TO_TERMINAL:          
             print("no changes to the database")
         changelog += f"({change_count} changes)\n"
-    with open("changelog.txt", "a", encoding="utf-8") as file:
-        file.write(changelog)
+        if ADD_EMPTY_CHANGES_TO_CHANGELOG:
+            with open("changelog.txt", "a", encoding="utf-8") as file:
+                file.write(changelog)
 
     print("finished collecting runs' data ||", time.perf_counter() - start)     
 
