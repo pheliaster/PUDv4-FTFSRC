@@ -102,8 +102,7 @@ def rework_runs_and_players_data():
         "gamemode" : -1,
         "count" : -1,
         "map" : "Unknown Map",
-        "associate" : -1,
-        "associate-id": None,
+        "category-type" : -1,
       }
       reworked_run["status"]["is-orphaned"] = True
 
@@ -280,14 +279,19 @@ def get_current_data(reworked, date: datetime = NOW_DATE):
   reworked_player_indexer = deepcopy(reworked["p_indexer"])
 
   category_holder = {}
+  category_holder_for_wrl = {}
   for cat_id in extras["category"]:
+    category = extras["category"][f"{cat_id}"]
     category_holder[f"{cat_id}"] = {
       "runs" : [],
       "players" : [],
-      "associate" :  extras["category"][f"{cat_id}"]["associate"],
       "closest-tied-index" : 0
     }
+    if category["category-type"] == 0 or category["category-type"] == 1:
+      if category["map"] != "Forgotten Facility" and category["map"] != "Sewer Treatment Plant" and category["map"] != "Laboratory Complex":
+        category_holder_for_wrl[f"{category["map"]}"] = [category["map"], 0, 0, 0, 0, 0, 0, 0, 0, None, 0, 0]
 
+  
   for run in reworked_runs:
     if txt_to_dt(run["date"]["submitted-date"]) > date:
       break
@@ -418,9 +422,22 @@ def get_current_data(reworked, date: datetime = NOW_DATE):
               player["beast"]["placement"]["fourth-place"].append(run)
               player["beast"]["placement"]["fourth-place-count"] += 1
 
+      if run["category"]["category-type"] == 0 or run["category"]["category-type"] == 1:
+        if run["placement"] == 1:
+          try:
+            category_holder_for_wrl[f"{run["category"]["map"]}"][4*(run["category"]["gamemode"]) + run["category"]["count"]] = run["times"]["time"]
+            s_avg = 0
+            b_avg = 0
+            for i in range(1, 5, 1):
+              s_avg += category_holder_for_wrl[f"{run["category"]["map"]}"][i]
+              b_avg += category_holder_for_wrl[f"{run["category"]["map"]}"][4+i]
+            category_holder_for_wrl[f"{run["category"]["map"]}"][10] = s_avg/4
+            category_holder_for_wrl[f"{run["category"]["map"]}"][11] = b_avg/4
+          except: pass
+
         reworked_players[reworked_player_indexer.index(p_id)] = player
 
-  return reworked_runs, reworked_players
+  return reworked_runs, reworked_players, category_holder_for_wrl
 
 def get_world_record_count_overtime(reworked):
   with open("x-extras.json", 'r', encoding='utf-8') as file:

@@ -112,8 +112,7 @@ def main():
             category[f"{category_id}"]["gamemode"] = 0
             category[f"{category_id}"]["map"] = check_name(var[0]["values"]["values"][f"{k0}"]["label"])
             category[f"{category_id}"]["count"] = check_count(var[1]["values"]["values"][f"{k1}"]["label"], 0)[0]
-            category[f"{category_id}"]["associate"] = 0
-            category[f"{category_id}"]["associate-id"] = None
+            category[f"{category_id}"]["category-type"] = 0
 
     var = all_variables[2]
     for k0 in var[0]["values"]["values"]:
@@ -124,8 +123,7 @@ def main():
             category[f"{category_id}"]["gamemode"] = 1
             category[f"{category_id}"]["map"] = check_name(var[0]["values"]["values"][f"{k0}"]["label"])
             category[f"{category_id}"]["count"] = check_count(var[1]["values"]["values"][f"{k1}"]["label"], 1)[0]
-            category[f"{category_id}"]["associate"] = 0
-            category[f"{category_id}"]["associate-id"] = None
+            category[f"{category_id}"]["category-type"] = 0
 
     var = all_variables[3]
     for k0 in var[0]["values"]["values"]:
@@ -143,8 +141,7 @@ def main():
                     category[f"{category_id}"]["gamemode"] = 1
                     category[f"{category_id}"]["map"] = check_name(var[1]["values"]["values"][f"{k1}"]["label"])
                     category[f"{category_id}"]["count"] = check_count(var[2]["values"]["values"][f"{k2}"]["label"], 1)[0]                  
-                category[f"{category_id}"]["associate"] = 0
-                category[f"{category_id}"]["associate-id"] = None
+                category[f"{category_id}"]["category-type"] = 1
 
     var = all_variables[4]
     for k0 in var[0]["values"]["values"]:
@@ -162,8 +159,7 @@ def main():
                     category[f"{category_id}"]["gamemode"] = 1
                     category[f"{category_id}"]["map"] = check_name(var[1]["values"]["values"][f"{k1}"]["label"])
                     category[f"{category_id}"]["count"] = check_count(var[2]["values"]["values"][f"{k2}"]["label"], 1)[0]                  
-                category[f"{category_id}"]["associate"] = 1
-                category[f"{category_id}"]["associate-id"] = None           
+                category[f"{category_id}"]["category-type"] = 2           
 
     var = all_variables[5]
     for k0 in var[0]["values"]["values"]:
@@ -174,8 +170,7 @@ def main():
             category[f"{category_id}"]["gamemode"] = 0
             category[f"{category_id}"]["map"] = check_name(var[0]["values"]["values"][f"{k0}"]["label"])
             category[f"{category_id}"]["count"] = check_count(var[1]["values"]["values"][f"{k1}"]["label"], 0)[0]
-            category[f"{category_id}"]["associate"] = 2
-            category[f"{category_id}"]["associate-id"] = None 
+            category[f"{category_id}"]["category-type"] = 3
 
     var = all_variables[6]
     for k0 in var[0]["values"]["values"]:
@@ -186,19 +181,7 @@ def main():
             category[f"{category_id}"]["gamemode"] = 1
             category[f"{category_id}"]["map"] = check_name(var[0]["values"]["values"][f"{k0}"]["label"])
             category[f"{category_id}"]["count"] = check_count(var[1]["values"]["values"][f"{k1}"]["label"], 1)[0]
-            category[f"{category_id}"]["associate"] = 2
-            category[f"{category_id}"]["associate-id"] = None 
-
-    for id in category:
-        if category[f"{id}"]["associate"] == 2 or category[f"{id}"]["associate"] == 3:
-            for associate_id in category:
-                origin_cat = category[f"{id}"]
-                asso_cat = category[f"{associate_id}"]
-                if asso_cat["associate"] == 0 and origin_cat["gamemode"] == asso_cat["gamemode"] and origin_cat["map"] == asso_cat["map"] and origin_cat["count"] == asso_cat["count"] :
-                    category[f"{id}"]["associate-id"] = associate_id
-                    break
-            if category[f"{id}"]["associate"] == 3 and category[f"{id}"]["associate-id"] == None:
-                category[f"{id}"]["associate"] = 0
+            category[f"{category_id}"]["category-type"] = 3
 
     var = all_variables[0]
     all_platform_uri = []
