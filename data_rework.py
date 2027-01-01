@@ -39,7 +39,7 @@ def format_time2(time):
   else:
     return f"{time//3600}h{time_check(time//60 - (time//3600)*60)}m{time_check(time - ((time//3600)*3600 + (time//60 - (time//3600)*60)*60))}s"
 
-def rework_runs_and_players_data():
+def rework_runs_and_players_data(date: datetime = None):
   with open("x-database.json", 'r', encoding='utf-8') as file:
     database = json.load(file)
   with open("x-extras.json", 'r', encoding='utf-8') as file:
@@ -264,7 +264,7 @@ def rework_runs_and_players_data():
   }
   return reworked_list
 
-def get_current_data(reworked, date: datetime = NOW_DATE):
+def get_current_data(reworked):
   with open("x-extras.json", 'r', encoding='utf-8') as file:
     extras = json.load(file)
   reworked_runs = sorted(deepcopy(reworked["runs"]), key=lambda r: r["times"]["time"])
@@ -286,9 +286,6 @@ def get_current_data(reworked, date: datetime = NOW_DATE):
 
   
   for run in reworked_runs:
-    if txt_to_dt(run["date"]["submitted-date"]) > date:
-      break
-
     if run["status"]["current"] == "verified" and "is-deleted" not in run["status"] and "is-orphaned" not in run["status"] :
 
       if set(run["players"]["players-id-set"]) not in category_holder[f"{run["category"]["id"]}"]["players"]:
@@ -437,8 +434,6 @@ def get_world_record_count_overtime(reworked):
   current_history = {}
   previous_history = {}
   list_of_approved = set()
-  history_changelog = f"{len(date_of_interest)}\n"
-
   for cat_id in extras["category"]:
     category_holder[f"{cat_id}"] = {
       "name" : extras["category"][f"{cat_id}"]["name"],
@@ -469,10 +464,6 @@ def get_world_record_count_overtime(reworked):
       active_run_list.append(current_run)
       category_id = current_run["category"]["id"]
       category_holder[f"{category_id}"]["runs"].append(current_run)
-      history_changelog += f"{current_date}: \n"
-      loser = []
-      gainer = []
-
       category_runs = sorted(category_holder[f"{category_id}"]["runs"], key=lambda r: r["times"]["time"])
       new_wr_holder = []
       for run in category_runs:
@@ -494,25 +485,14 @@ def get_world_record_count_overtime(reworked):
             current_history[f"{id}"]["name"] = player_list_simplify[f"{id}"]["name"]
             current_history[f"{id}"]["count"] = 1
             current_history[f"{id}"]["high"] = 1
-            history_changelog += f" - {current_history[f"{id}"]["name"]}:{current_history[f"{id}"]["count"]} (+1)\n"
-            gainer.append(player_list_simplify[f"{id}"]["name"])
           else:
             current_history[f"{id}"]["count"] += 1
             if current_history[f"{id}"]["high"] < current_history[f"{id}"]["count"]:
               current_history[f"{id}"]["high"] = current_history[f"{id}"]["count"]
             if current_history[f"{id}"]["high"] >= MINIMUN_WR_REQUIREMENT:
               list_of_approved.add(id)
-            history_changelog += f" - {current_history[f"{id}"]["name"]}:{current_history[f"{id}"]["count"]} (+1)\n"
-            gainer.append(player_list_simplify[f"{id}"]["name"])
         for id in old_wr_holder:
           current_history[f"{id}"]["count"] -= 1
-          history_changelog += f" - {current_history[f"{id}"]["name"]}:{current_history[f"{id}"]["count"]} (-1)\n"
-          loser.append(player_list_simplify[f"{id}"]["name"])
-
-        if len(gainer) > 0:
-          history_changelog += f"({", ".join(gainer)} gains {run["run-in-format"]} | {run["link"]})\n"
-        if len(loser) > 0:
-          history_changelog += f"({", ".join(loser)} loses {run["run-in-format"]}  | {run["link"]})\n"
       
       category_holder[f"{category_id}"]["runs"] = category_runs
       category_holder[f"{category_id}"]["previous-wr-holder"] = new_wr_holder
@@ -521,8 +501,6 @@ def get_world_record_count_overtime(reworked):
     else:
       filler_runs = []
       current_date = current_deprecated_date
-      deprecated_process = {}
-
       for active_run in active_run_list:
         update_category = False
         if active_run["date"]["deprecated-date"] and not active_run["date"]["rejected-date"]:
@@ -573,51 +551,11 @@ def get_world_record_count_overtime(reworked):
                 if current_history[f"{id}"]["high"] < current_history[f"{id}"]["count"]:
                   current_history[f"{id}"]["high"] = current_history[f"{id}"]["count"]
                 if current_history[f"{id}"]["high"] >= MINIMUN_WR_REQUIREMENT:
-                  list_of_approved.add(id)
-
-              if id not in deprecated_process:
-                deprecated_process[f"{id}"] = {
-                  "gain" : [],
-                  "lose" : [],
-                  "count" : 0,
-                  "total" : 0
-                }
-              deprecated_process[f"{id}"]["gain"].append(f"({player_list_simplify[f"{id}"]["name"]} gains {active_run["run-in-format"]} | {active_run["link"]})")
-              deprecated_process[f"{id}"]["count"] = current_history[f"{id}"]["count"]
-              deprecated_process[f"{id}"]["total"] += 1              
-
+                  list_of_approved.add(id)           
             for id in old_wr_holder:
               current_history[f"{id}"]["count"] -= 1
-
-              if id not in deprecated_process:
-                deprecated_process[f"{id}"] = {
-                  "gain" : [],
-                  "lose" : [],
-                  "count" : 0,
-                  "total" : 0
-                }
-              
-              deprecated_process[f"{id}"]["lose"].append(f"({player_list_simplify[f"{id}"]["name"]} loses {active_run["run-in-format"]} | {active_run["link"]})")
-              deprecated_process[f"{id}"]["count"] = current_history[f"{id}"]["count"]
-              deprecated_process[f"{id}"]["total"] -= 1  
-
           category_holder[f"{category_id}"]["runs"] = category_runs
           category_holder[f"{category_id}"]["previous-wr-holder"] = new_wr_holder
-
-      history_changelog += f"{current_date}: \n"
-      for id in deprecated_process:
-        history_changelog += f" - {player_list_simplify[f"{id}"]["name"]}:{deprecated_process[f"{id}"]["count"]}"  
-        if deprecated_process[f"{id}"]["total"] > 0:
-          history_changelog += f" (+{deprecated_process[f"{id}"]["total"]})\n"
-        elif deprecated_process[f"{id}"]["total"] < 0:
-          history_changelog += f" ({deprecated_process[f"{id}"]["total"]})\n"
-        else:
-          history_changelog += " (0)\n"
-
-        for gain in deprecated_process[f"{id}"]["gain"]:
-          history_changelog += f"  {gain}\n"
-        for lose in deprecated_process[f"{id}"]["lose"]:
-          history_changelog += f"  {lose}\n"
 
       active_run_list = deepcopy(filler_runs)
       dep_date_index += 1
@@ -631,11 +569,9 @@ def get_world_record_count_overtime(reworked):
     if previous_history != current_history:
       history_holder[f"{current_date}"] = deepcopy(current_history)
       previous_history = deepcopy(current_history)
-
-  with open("z-historychangelog.txt", "w") as f:
-    f.write(history_changelog)
+      
   return history_holder, list(list_of_approved)
- 
+
 def main():
 
   reworked_list = rework_runs_and_players_data()

@@ -158,7 +158,7 @@ def main():
         if d_run not in all_current_runs:
             if d_run["links"][0]["uri"] != "deleted":
                 d_run["links"][0]["uri"] = "deleted"
-                changelog += f"- Run {run["id"]} deleted\n"
+                changelog += f"- Run {d_run["id"]} deleted\n"
                 change_count += 1
 
     if change_count > 0: #print changelog to file + terminal if needed

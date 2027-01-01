@@ -1666,10 +1666,12 @@
   "y87999dz" : "2026-11-26T00:00:00Z",
   "y2o1o69m" : "2026-12-07T00:00:00Z",
   "zpew8jxy" : "2026-09-04T00:00:00Z",
+  "mrplnggz" : "2026-09-04T00:00:00Z",
   "" : ""
 },
 "redate_rejected_date":{
   "_note" : "New system for the run that initially verified but then rejected",
+  "mrplnggz" : "2026-12-20T00:00:00Z",
   "yw7vknpz" : "2026-12-20T00:00:00Z",
   "znlj028y" : "2026-12-20T00:00:00Z",
   "z04n7q4y" : "2026-12-20T00:00:00Z",
@@ -1717,7 +1719,7 @@
   "1_3" : [30, 35, 40, 50, 60],
   "1_4" : [45, 50, 60, 75, 90]
 },
-"sub2_exception" : ["zqgpe01m", "zqgnl7xm", "z0648v4z", "mrnnx22y", "zxo801ez", "yde1o2wm", "ylr120xy", "z170609z"]
+"sub2_exception" : ["zqgpe01m", "zqgnl7xm", "z0648v4z", "mrnnx22y", "zxo801ez", "yde1o2wm", "ylr120xy", "zn555plz"]
 ,
 "additional_username_changes" : {
   "Jenna_0134" : "8v2vkynj",
@@ -1729,9 +1731,6 @@
   "Desgxnsz" : "8lzyvm7x",
   "bwaaaaah" : "8lzyvm7x",
   "jackiewhatt" : "8lzyvm7x",
-  "pheliasterisk" : "8dgrz6g8",
-  "Pheliasterisk" : "8dgrz6g8",
-  "0_1xp" : "8dgrz6g8",
   "DNFLLLLLLL" : "8lzyvm7x",
   "dydydydydylan" : "8lzyvm7x",
   "CWANIACZKA" : "_CWANIACZKA",
@@ -1739,14 +1738,10 @@
   "[us]jackiewhatt" : "8lzyvm7x",
   "[us]nfinitiy" : "8rrv2dd8",
   "[us] nfinitiy" : "8rrv2dd8",
-  "Whopper7" : "8lzyvm7x"
+  "Whopper7" : "8lzyvm7x",
+  "pheliasterisk" : "j96124oj"
 },
 "additional_registered_username":{
-"8dgrz6g8" : {
-  "id" : "8dgrz6g8",
-  "name" : "pheliasterisk",
-  "country" : "Vietnam" 
-},
 "_SkittlesCat" : {
   "id" : "_SkittlesCat",
   "name" : "SkittlesCat",
